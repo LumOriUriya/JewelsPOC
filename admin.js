@@ -22,29 +22,24 @@
   async function route() {
     const { data } = await sb.auth.getSession();
     const email = data.session?.user?.email?.toLowerCase();
-    if (email && email !== ADMIN_EMAIL) { await sb.auth.signOut(); return route(); }
+    if (email && email !== ADMIN_EMAIL) {
+      await sb.auth.signOut();
+      $("loginMsg").textContent = `${email} לא מורשה. הכניסה רק עם LumOriUriya@gmail.com.`;
+      return route();
+    }
     $("loginView").hidden = !!email;
     $("appView").hidden = !email;
     if (email) { renderTabs(); load(); }
   }
-  $("loginForm").onsubmit = async (e) => {
-    e.preventDefault();
+  $("googleBtn").onclick = async () => {
     $("loginMsg").textContent = "";
-    const { error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: $("password").value });
-    if (error) { $("loginMsg").textContent = "סיסמה שגויה או שהמשתמש עוד לא הוגדר."; return; }
-    $("password").value = "";
-    route();
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname, queryParams: { login_hint: ADMIN_EMAIL, prompt: "select_account" } },
+    });
+    if (error) $("loginMsg").textContent = error.message;
   };
   $("logoutBtn").onclick = async () => { await sb.auth.signOut(); route(); };
-
-  $("pwBtn").onclick = () => { $("pwMsg").textContent = ""; $("newPw").value = ""; $("pwDlg").showModal(); };
-  $("pwCancel").onclick = () => $("pwDlg").close();
-  $("pwForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const { error } = await sb.auth.updateUser({ password: $("newPw").value });
-    if (error) { $("pwMsg").textContent = error.message; return; }
-    $("pwDlg").close(); toast("הסיסמה עודכנה");
-  };
 
   // ---------- shops + list ----------
   function renderTabs() {
