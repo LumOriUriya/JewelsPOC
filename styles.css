@@ -289,3 +289,11 @@ details p { margin: 0 0 1.6rem; color: var(--muted); max-width: 40em; }
 /* emerald dark: tint photos toward the palette so they sit in the green */
 [data-palette="emerald"][data-mode="dark"] .hero-media::after,
 [data-palette="emerald"][data-mode="dark"] .bespoke-media::after { content: ""; position: absolute; inset: 0; background: #0E4A3A; mix-blend-mode: color; opacity: .55; pointer-events: none; }
+/* admin account button */
+.acct { height: 40px; min-width: 40px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .55rem; transition: .3s var(--ease); }
+.acct:hover { border-color: var(--gold); color: var(--gold); }
+.acct svg { width: 19px; height: 19px; }
+.acct img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.acct span:empty { display: none; }
+.acct.on { border-color: var(--gold); padding: 0 .9rem 0 .35rem; font-size: .88rem; }
+.acct.on span { color: var(--gold); }
