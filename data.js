@@ -1,3 +1,10 @@
+// "LumOU DB" (Supabase). The anon key is public by design; writes are blocked by RLS
+// except for LumOriUriya@gmail.com.
+window.DB = {
+  url: "https://hjlxuihsfsmnypzvrpwr.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqbHh1aWhzZnNtbnlwenZycHdyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTUwMjMsImV4cCI6MjExMTg5MTAyM30.Y1mDdNGX3MtqXDED7kO2zLrP9juIHU2zxB2YaG1a4V4",
+};
+
 // Shop configurations. Pick one with ?shop=<id> (default: first).
 // POC: product prices, names and hours are demo values until the shop confirms them.
 window.SHOPS = {
@@ -22,6 +29,7 @@ window.SHOPS = {
     about:
       "חנות זהב היא חנות תכשיטים משפחתית ברחוב ויצמן בכפר סבא. אצלנו תמצאו זהב 14K ו-18K, יהלומים וטבעות נישואין, וגם תיקונים, הגדלות והתאמות — הכל במקום אחד, עם שירות אישי ובלי לחץ.",
     palette: "noir", // black + gold
+    schema: "hanut_zahav", bucket: "hanut-zahav",
     hero: {
       dark: { img: "img/dark2.jpg", focus: ".29,.5", mfocus: ".5,.26" },
       light: { img: "img/neck1.jpg", focus: ".3,.6", mfocus: ".45,.3" },
@@ -48,6 +56,7 @@ window.SHOPS = {
     about:
       "סמדר תכשיטים מלווה את רעננה כבר שנים, עם מבחר רחב של תכשיטי זהב ויהלומים ואפשרות לעצב תכשיט אישי מאפס. בואו לראות, למדוד ולהתייעץ.",
     palette: "emerald", // deep emerald + gold
+    schema: "smadar", bucket: "smadar",
     hero: {
       dark: { img: "img/dark1.jpg", focus: ".29,.43", mfocus: ".5,.2" },
       light: { img: "img/neck2.jpg", focus: ".3,.7", mfocus: ".6,.34" },

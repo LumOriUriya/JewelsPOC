@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-palette="noir" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ניהול תכשיטים · Lumou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm">
+      <p class="brand">LUMOU</p>
+      <h1>ניהול תכשיטים</h1>
+      <label>אימייל<input dir="ltr" type="email" id="email" value="LumOriUriya@gmail.com" readonly /></label>
+      <label>סיסמה<input dir="ltr" type="password" id="password" required autocomplete="current-password" /></label>
+      <button class="btn btn-gold" type="submit">כניסה</button>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <section class="app" id="appView" hidden>
+    <header class="top">
+      <div class="brand-row"><p class="brand">LUMOU</p><span class="muted">ניהול תכשיטים</span></div>
+      <nav class="shops" id="shopTabs"></nav>
+      <div class="top-end">
+        <a class="link" id="viewSite" target="_blank" rel="noopener">לצפייה באתר ↗</a>
+        <button class="link" id="pwBtn">שינוי סיסמה</button>
+        <button class="link" id="logoutBtn">יציאה</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="bar">
+        <div>
+          <h2 id="shopTitle"></h2>
+          <p class="muted" id="countLine"></p>
+        </div>
+        <button class="btn btn-gold" id="addBtn">+ תכשיט חדש</button>
+      </div>
+      <div class="table" id="list"></div>
+    </main>
+  </section>
+
+  <!-- EDIT DIALOG -->
+  <dialog class="dlg" id="editDlg">
+    <form id="editForm" method="dialog">
+      <h3 id="editTitle">תכשיט</h3>
+      <div class="edit-grid">
+        <div class="img-box">
+          <img id="imgPreview" alt="" />
+          <label class="btn btn-line upload">העלאת תמונה<input type="file" id="imgFile" accept="image/*" hidden /></label>
+          <p class="hint">JPG או PNG, עדיף לאורך (4:5)</p>
+        </div>
+        <div class="fields">
+          <label>שם התכשיט<input id="f_name" required /></label>
+          <label>קטגוריה
+            <select id="f_category">
+              <option value="rings">טבעות</option>
+              <option value="necklaces">שרשראות</option>
+              <option value="earrings">עגילים</option>
+              <option value="bracelets">צמידים</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>מחיר (₪)<input id="f_price" type="number" min="0" step="1" required /></label>
+            <label>סדר הצגה<input id="f_sort" type="number" step="1" /></label>
+          </div>
+          <label>מתכת<input id="f_metal" placeholder="זהב צהוב 14K" /></label>
+          <label>אבנים<input id="f_stone" placeholder="יהלום 0.30 קראט" /></label>
+          <label>תגית<input id="f_tag" placeholder="חדש / רב מכר / מתנה" /></label>
+          <label class="check"><input id="f_active" type="checkbox" /> מוצג באתר</label>
+        </div>
+      </div>
+      <p class="msg" id="editMsg"></p>
+      <div class="dlg-actions">
+        <button class="btn btn-danger" type="button" id="deleteBtn">מחיקה</button>
+        <span></span>
+        <button class="btn btn-line" type="button" id="cancelBtn">ביטול</button>
+        <button class="btn btn-gold" type="submit" id="saveBtn">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PASSWORD DIALOG -->
+  <dialog class="dlg dlg-small" id="pwDlg">
+    <form id="pwForm" method="dialog">
+      <h3>שינוי סיסמה</h3>
+      <label>סיסמה חדשה<input dir="ltr" type="password" id="newPw" minlength="10" required autocomplete="new-password" /></label>
+      <p class="msg" id="pwMsg"></p>
+      <div class="dlg-actions">
+        <span></span><span></span>
+        <button class="btn btn-line" type="button" id="pwCancel">ביטול</button>
+        <button class="btn btn-gold" type="submit">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
