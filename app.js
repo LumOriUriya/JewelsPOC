@@ -153,5 +153,21 @@
     });
   }
   document.querySelectorAll(".values-grid > div, .about-text, .about-media, .bespoke-text, .faq > div").forEach((el) => el.classList.add("reveal"));
-  render();
+  // Load the catalog from "LumOU DB" (this shop's schema). Falls back to data.js if unreachable.
+  async function loadProducts() {
+    try {
+      const r = await fetch(`${window.DB.url}/rest/v1/products?select=*&active=eq.true&order=sort.asc,id.asc`, {
+        headers: { apikey: window.DB.key, Authorization: `Bearer ${window.DB.key}`, "Accept-Profile": S.schema },
+      });
+      if (!r.ok) throw new Error(r.status);
+      const rows = await r.json();
+      if (rows.length) {
+        window.PRODUCTS = rows.map((x) => ({ id: x.id, name: x.name, cat: x.category, metal: x.metal, stone: x.stone, price: x.price, tag: x.tag || "", img: x.img }));
+      }
+    } catch (e) {
+      console.warn("catalog: using built-in demo data", e);
+    }
+    render();
+  }
+  loadProducts();
 })();
