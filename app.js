@@ -78,6 +78,24 @@
   setLink($("fab"), general, general.icon);
   if (general.wa) $("fab").classList.add("wa");
 
+  // admin account button: shows "connected" when LumOriUriya is signed in (session saved by supabase-js)
+  (function account() {
+    const btn = $("acctBtn");
+    btn.addEventListener("click", () => localStorage.setItem("adminShop", shopId));
+    try {
+      const ref = new URL(window.DB.url).hostname.split(".")[0];
+      const sess = JSON.parse(localStorage.getItem(`sb-${ref}-auth-token`) || "null");
+      const email = (sess?.user?.email || "").toLowerCase();
+      if (email === "lumoriuriya@gmail.com" && sess.expires_at * 1000 > Date.now() - 7 * 864e5) {
+        btn.classList.add("on");
+        $("acctLabel").textContent = "ניהול";
+        btn.title = `מחובר: ${email}`;
+        const pic = sess.user.user_metadata?.avatar_url;
+        if (pic) btn.querySelector("svg").outerHTML = `<img src="${pic}" alt="" referrerpolicy="no-referrer" />`;
+      }
+    } catch (e) {}
+  })();
+
   // header turns solid after the hero
   const header = $("header");
   const onScroll = () => header.classList.toggle("solid", scrollY > innerHeight * 0.85);
