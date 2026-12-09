@@ -50,13 +50,18 @@
   const vid = $("heroVideo");
   const mobile = matchMedia("(max-width: 760px)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SRC = "../video/smadar-hero.mp4";
   vid.poster = mobile ? "../video/smadar-hero-poster-mobile.jpg" : "../video/smadar-hero-poster.jpg";
-  if (!reduce) {
-    vid.src = mobile ? "../video/smadar-hero-mobile.mp4" : "../video/smadar-hero.mp4";
-    vid.play().catch(() => {});
-  } else $("vctl").classList.add("paused");
+  // some GPUs hit a decode error mid-loop: reload and resume, and after repeated failures rest on the poster
+  let fails = 0;
+  vid.addEventListener("error", () => {
+    if (++fails > 3) { vid.removeAttribute("src"); vid.load(); $("vctl").classList.add("paused"); return; }
+    const t = vid.currentTime || 0; vid.src = SRC; vid.currentTime = t; vid.play().catch(() => {});
+  });
+  if (!reduce) { vid.src = SRC; vid.play().catch(() => {}); }
+  else $("vctl").classList.add("paused");
   $("vctl").onclick = () => {
-    if (!vid.src) vid.src = mobile ? "../video/smadar-hero-mobile.mp4" : "../video/smadar-hero.mp4";
+    if (!vid.getAttribute("src")) { fails = 0; vid.src = SRC; }
     if (vid.paused) { vid.play(); $("vctl").classList.remove("paused"); $("vctl").setAttribute("aria-label", "השהיית הסרטון"); }
     else { vid.pause(); $("vctl").classList.add("paused"); $("vctl").setAttribute("aria-label", "הפעלת הסרטון"); }
   };
