@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>סמדר תכשיטים · רעננה</title>
+  <script>document.documentElement.dataset.mode = localStorage.getItem("smadarMode") || "light";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="../video/smadar-hero-poster.jpg" />
+  <link rel="stylesheet" href="maison.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announce" id="announce" aria-live="polite">
+    <span class="on">ייעוץ אישי בבוטיק, בתיאום מראש</span>
+    <span>אריזת מתנה מהודרת לכל תכשיט</span>
+    <span>ניקוי וליטוש חינם — לכל החיים</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="hdr" id="hdr">
+    <div class="hdr-row">
+      <button class="burger" id="burger" aria-label="תפריט"><i></i><i></i></button>
+      <nav class="nav nav-start">
+        <a href="#collections">קולקציות</a>
+        <a href="#bridal">אירוסין ונישואין</a>
+        <a href="#bespoke">עיצוב אישי</a>
+      </nav>
+      <a class="logo" href="#top" aria-label="סמדר תכשיטים">
+        <b>סמדר</b>
+        <small>SMADAR · RA'ANANA</small>
+      </a>
+      <div class="nav nav-end">
+        <a href="#boutique">הבוטיק</a>
+        <button class="icon-btn" id="modeBtn" aria-label="מצב בהיר / כהה">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <a class="acct" id="acct" href="../admin.html">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+          <span id="acctLabel">כניסה</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="drawer" id="drawer">
+    <a href="#collections">קולקציות</a>
+    <a href="#bridal">אירוסין ונישואין</a>
+    <a href="#bespoke">עיצוב אישי</a>
+    <a href="#selection">הנבחרים</a>
+    <a href="#boutique">הבוטיק</a>
+    <a href="../admin.html">כניסת מנהל</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO VIDEO -->
+    <section class="hero" id="hero" data-sparkle="18" data-tone="dark">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"
+             poster="../video/smadar-hero-poster.jpg" aria-hidden="true"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">HAUTE JOAILLERIE · RA'ANANA</p>
+        <h1>הניצוץ<br />שנשאר איתך.</h1>
+        <div class="links">
+          <a class="tlink" href="#selection">לגלות את הקולקציה</a>
+          <a class="tlink" href="#boutique">פגישה פרטית בבוטיק</a>
+        </div>
+      </div>
+      <button class="vctl" id="vctl" aria-label="השהיית הסרטון">
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+      </button>
+      <a class="scroll" href="#intro" aria-label="גלילה"><span></span></a>
+    </section>
+
+    <!-- INTRO STATEMENT -->
+    <section class="intro" id="intro">
+      <p class="eyebrow dark">THE HOUSE OF SMADAR</p>
+      <p class="statement">כל תכשיט נבחר ביד, נבדק בעין של צורף,<br class="br-d" /> ונמסר עם הסיפור שלו.</p>
+      <span class="rule"></span>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="sec" id="collections">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow dark">COLLECTIONS</p>
+          <h2>עולמות של זהב ויהלומים</h2>
+        </header>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL: BRIDAL -->
+    <section class="split" id="bridal">
+      <figure class="split-media reveal"><img src="../img/dark2.jpg" alt="טבעת יהלום בחיתוך טיפה" loading="lazy" /></figure>
+      <div class="split-copy reveal">
+        <p class="eyebrow dark">BRIDAL</p>
+        <h2>שאלה אחת.<br />תשובה לכל החיים.</h2>
+        <p>טבעות אירוסין ונישואין ביהלומים נבחרים, עם תעודה לכל אבן. נלווה אתכם בבחירת החיתוך, הגודל והמשבצת — בשקט, בלי לחץ, בפגישה פרטית.</p>
+        <a class="tlink dark" href="#collection" data-cat="rings">לטבעות האירוסין</a>
+      </div>
+    </section>
+
+    <!-- SELECTION CAROUSEL -->
+    <section class="sec sec-tint" id="selection">
+      <div class="wrap">
+        <header class="sec-head row">
+          <div>
+            <p class="eyebrow dark">SELECTED PIECES</p>
+            <h2>הנבחרים של הבוטיק</h2>
+          </div>
+          <div class="arrows">
+            <button class="arrow" id="prevBtn" aria-label="הקודם">→</button>
+            <button class="arrow" id="nextBtn" aria-label="הבא">←</button>
+          </div>
+        </header>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <!-- BESPOKE (DARK BAND) -->
+    <section class="band" id="bespoke" data-sparkle="40" data-tone="dark" data-focus=".72,.3" data-mfocus=".5,.2">
+      <figure class="band-media"><img src="../img/dark4.jpg" alt="טבעת יהלומים בעבודת יד" loading="lazy" /></figure>
+      <div class="band-copy reveal">
+        <p class="eyebrow">BESPOKE</p>
+        <h2>תכשיט אחד בעולם.<br />שלך.</h2>
+        <p>מרעיון, סקיצה או תכשיט משפחתי — ועד יצירה שאין לה העתק. עבודת יד, אבנים עם תעודה, ושקיפות מלאה בכל שלב.</p>
+        <ol class="steps">
+          <li><b>פגישת היכרות</b><span>מה אתם אוהבים, למי, ובאיזה תקציב.</span></li>
+          <li><b>אבן ושרטוט</b><span>בחירת יהלום מתועד והדמיה לפני ייצור.</span></li>
+          <li><b>עבודת יד</b><span>3–4 שבועות בסדנה.</span></li>
+          <li><b>מסירה</b><span>בקופסה, עם תעודה ושירות לכל החיים.</span></li>
+        </ol>
+        <a class="tlink" id="bespokeCta">לתיאום פגישת עיצוב</a>
+      </div>
+    </section>
+
+    <!-- FULL COLLECTION -->
+    <section class="sec" id="collection">
+      <div class="wrap">
+        <header class="sec-head row">
+          <div>
+            <p class="eyebrow dark">THE COLLECTION</p>
+            <h2>הקולקציה המלאה</h2>
+          </div>
+          <div class="tabs" id="tabs"></div>
+        </header>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- QUOTE BAND -->
+    <section class="quote">
+      <img src="../img/neck2.jpg" alt="" loading="lazy" aria-hidden="true" />
+      <blockquote class="reveal">
+        <p>״תכשיט טוב לא יוצא מהאופנה.<br />הוא עובר בירושה.״</p>
+      </blockquote>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="sec services">
+      <div class="wrap">
+        <header class="sec-head center">
+          <p class="eyebrow dark">AT YOUR SERVICE</p>
+          <h2>בשירותכם</h2>
+        </header>
+        <ul class="svc">
+          <li><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.8-5 5.6-7.5 10-7.5S24.2 22 26 27"/></svg><b>פגישה פרטית</b><span>ייעוץ אישי בבוטיק</span></li>
+          <li><svg viewBox="0 0 32 32"><path d="M10 4h12l5 7-11 17L5 11z"/><path d="M5 11h22M12 4l4 24M20 4l-4 24"/></svg><b>תעודה לכל יהלום</b><span>חיתוך, צבע, ניקיון, משקל</span></li>
+          <li><svg viewBox="0 0 32 32"><rect x="5" y="12" width="22" height="15"/><path d="M3 8h26v4H3zM16 8v19M16 8c-2-4-8-5-8-1s8 1 8 1 8 3 8-1-6-3-8 1"/></svg><b>אריזת מתנה</b><span>מהודרת, לכל תכשיט</span></li>
+          <li><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="8"/><path d="M12 6l4 4 4-4"/><path d="M16 14v4l3 2"/></svg><b>התאמת מידה</b><span>הגדלה והקטנה בסדנה</span></li>
+          <li><svg viewBox="0 0 32 32"><path d="M16 3l2.6 8.4L27 14l-8.4 2.6L16 25l-2.6-8.4L5 14l8.4-2.6z"/><path d="M25 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><b>ניקוי וליטוש</b><span>חינם, לכל החיים</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section class="split reverse" id="boutique">
+      <figure class="split-media reveal"><img src="../img/store1.jpg" alt="תצוגת תכשיטים בבוטיק" loading="lazy" /></figure>
+      <div class="split-copy reveal">
+        <p class="eyebrow dark">THE BOUTIQUE</p>
+        <h2>אחוזה 109, רעננה</h2>
+        <p>בואו לראות, למדוד ולהתייעץ. מומלץ לתאם מראש — כך נוכל להכין עבורכם את התכשיטים שתרצו לראות.</p>
+        <table class="hours" id="hours"></table>
+        <div class="links">
+          <a class="tlink dark" id="callLink"></a>
+          <a class="tlink dark" id="navLink" target="_blank" rel="noopener">ניווט לבוטיק</a>
+        </div>
+        <div class="rating" id="rating"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-logo"><b>סמדר</b><small>SMADAR · RA'ANANA</small></div>
+      <div class="ftr-cols">
+        <div><h4>הבוטיק</h4><p>אחוזה 109, רעננה</p><p id="ftrHours"></p></div>
+        <div><h4>יצירת קשר</h4><p><a id="ftrPhone"></a></p><p><a href="#boutique">פגישה פרטית</a></p></div>
+        <div><h4>שירותים</h4><p>עיצוב אישי</p><p>התאמת מידה</p><p>ניקוי וליטוש</p></div>
+        <div><h4>קולקציות</h4><p><a href="#collection" data-cat="rings">טבעות</a></p><p><a href="#collection" data-cat="necklaces">שרשראות</a></p><p><a href="#collection" data-cat="earrings">עגילים</a></p><p><a href="#collection" data-cat="bracelets">צמידים</a></p></div>
+      </div>
+      <div class="legal">© <span id="year"></span> סמדר תכשיטים · אתר הדגמה · עיצוב ופיתוח Lumou · תמונות: Pexels</div>
+    </div>
+  </footer>
+
+  <a class="fab" id="fab" aria-label="יצירת קשר"></a>
+
+  <!-- PRODUCT DIALOG -->
+  <dialog class="pd" id="pd">
+    <button class="pd-x" id="pdX" aria-label="סגירה">✕</button>
+    <div class="pd-grid">
+      <figure class="pd-media"><img id="pdImg" alt="" /></figure>
+      <div class="pd-body">
+        <p class="eyebrow dark" id="pdCat"></p>
+        <h3 id="pdName"></h3>
+        <p class="pd-price" id="pdPrice"></p>
+        <ul class="pd-specs" id="pdSpecs"></ul>
+        <a class="btn" id="pdCta"></a>
+        <p class="pd-note">אפשר לשמור את התכשיט ולבוא למדוד בבוטיק.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../data.js"></script>
+  <script src="maison.js"></script>
+  <script src="../sparkle.js"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@
     (function loop() {
       requestAnimationFrame(loop);
       if (!visible) return;
-      const light = isLight();
+      const light = host.dataset.tone ? host.dataset.tone === "light" : isLight(); // data-tone fixes it per section
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       for (const p of parts) {
