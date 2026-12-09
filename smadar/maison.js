@@ -31,13 +31,16 @@
   // ---------- announcement rotator ----------
   const ann = [...$("announce").children];
   let ai = 0;
-  setInterval(() => { ann[ai].classList.remove("on"); ai = (ai + 1) % ann.length; ann[ai].classList.add("on"); }, 4200);
+  const showAnn = (d) => { ann[ai].classList.remove("on"); ai = (ai + d + ann.length) % ann.length; ann[ai].classList.add("on"); };
+  let annT = setInterval(() => showAnn(1), 4600);
+  const annGo = (d) => { clearInterval(annT); showAnn(d); annT = setInterval(() => showAnn(1), 4600); };
+  $("promoNext").onclick = () => annGo(1);
+  $("promoPrev").onclick = () => annGo(-1);
 
   // ---------- header + drawer ----------
   const hdr = $("hdr");
   const onScroll = () => {
-    hdr.classList.toggle("solid", scrollY > innerHeight * 0.75 || $("drawer").classList.contains("open"));
-    hdr.classList.toggle("top", scrollY < 36); // stay below the announcement bar
+    hdr.classList.toggle("solid", scrollY > innerHeight * 0.85 || $("drawer").classList.contains("open"));
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   $("burger").onclick = () => {
@@ -90,16 +93,19 @@
   $("navLink").href = maps;
   $("rating").innerHTML = `<b>${S.googleRating}</b><span class="st">★★★★★</span><a href="${maps}" target="_blank" rel="noopener">${S.googleReviews ? S.googleReviews + "+ ביקורות בגוגל" : "ביקורות בגוגל"}</a>`;
   const general = contact("שלום סמדר תכשיטים, אשמח לתאם פגישה בבוטיק");
-  setLink($("callLink"), general, S.whatsapp ? "תיאום פגישה בוואטסאפ" : "תיאום פגישה · " + S.phone);
+  setLink($("callLink"), general, S.whatsapp ? "תיאום פגישה בוואטסאפ" : "לתיאום פגישה · " + S.phone);
   setLink($("bespokeCta"), contact("שלום סמדר תכשיטים, אשמח לתאם פגישת עיצוב אישי"), "לתיאום פגישת עיצוב");
   setLink($("fab"), general, general.icon);
+  setLink($("utilCall"), general, $("utilCall").innerHTML);
+  setLink($("ftrCta"), general, S.whatsapp ? "תיאום בוואטסאפ" : "להתקשר · " + S.phone);
   if (general.wa) $("fab").classList.add("wa");
 
   // ---------- categories ----------
-  $("cats").innerHTML = Object.keys(CAT).map((c) => `
+  const CATS5 = [["rings", "טבעות", CAT_IMG.rings], ["necklaces", "שרשראות", CAT_IMG.necklaces], ["earrings", "עגילים", CAT_IMG.earrings], ["bracelets", "צמידים", CAT_IMG.bracelets], ["rings", "אירוסין ונישואין", "img/ring1.jpg"]];
+  $("cats").innerHTML = CATS5.map(([c, l, img]) => `
     <a class="cat reveal" href="#collection" data-cat="${c}">
-      <div class="cat-media"><img src="${asset(CAT_IMG[c])}" alt="${CAT[c]}" loading="lazy" /></div>
-      <div class="cat-name"><b>${CAT[c]}</b><small>${CAT_EN[c]}</small></div>
+      <div class="cat-media"><img src="${asset(img)}" alt="${l}" loading="lazy" /></div>
+      <span class="cat-name">${l}</span>
     </a>`).join("");
 
   // ---------- products ----------
@@ -108,7 +114,7 @@
   const card = (p) => `
     <article class="card reveal" data-id="${p.id}">
       <div class="card-media">${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ""}<img src="${esc(asset(p.img))}" alt="${esc(p.name)}" loading="lazy" /></div>
-      <div class="card-info"><h3>${esc(p.name)}</h3><p class="mat">${esc(p.metal)}${p.stone ? " · " + esc(p.stone) : ""}</p><span class="price">${ils(p.price)}</span></div>
+      <div class="card-info"><div><h3>${esc(p.name)}</h3><span class="mat">${esc(p.metal)}</span></div><span class="price">${ils(p.price)}</span></div>
     </article>`;
   function renderRail() {
     const picks = products.filter((p) => p.tag).concat(products.filter((p) => !p.tag)).slice(0, 8);
@@ -127,7 +133,7 @@
   });
 
   // rail arrows (RTL: "next" scrolls toward the left)
-  const step = () => ($("rail").querySelector(".card")?.offsetWidth || 300) + 20;
+  const step = () => ($("rail").querySelector(".card")?.offsetWidth || 300) + 10;
   $("nextBtn").onclick = () => $("rail").scrollBy({ left: -step() * 2, behavior: "smooth" });
   $("prevBtn").onclick = () => $("rail").scrollBy({ left: step() * 2, behavior: "smooth" });
 
@@ -140,16 +146,12 @@
       const rows = await r.json();
       if (rows.length) products = rows.map((x) => ({ id: x.id, name: x.name, cat: x.category, metal: x.metal, stone: x.stone, price: x.price, tag: x.tag || "", img: x.img }));
     } catch (e) { console.warn("catalog: using built-in demo data", e); }
-    renderRail(); renderGrid();
+    renderRail(); renderGrid(); labelHotspots();
   }
 
   // ---------- product dialog ----------
   const pd = $("pd");
-  document.addEventListener("click", (e) => {
-    const c = e.target.closest(".card");
-    if (!c) return;
-    const p = products.find((x) => String(x.id) === c.dataset.id);
-    if (!p) return;
+  function openProduct(p) {
     $("pdImg").src = asset(p.img); $("pdImg").alt = p.name;
     $("pdCat").textContent = CAT_EN[p.cat] || "";
     $("pdName").textContent = p.name;
@@ -159,6 +161,12 @@
     const ct = contact(`שלום, ראיתי באתר את "${p.name}" (${ils(p.price)}) ואשמח לפרטים`);
     setLink($("pdCta"), ct, ct.icon + ct.label);
     pd.showModal();
+  }
+  const byId = (id) => products.find((x) => String(x.id) === String(id));
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest(".card");
+    const p = c && byId(c.dataset.id);
+    if (p) openProduct(p);
   });
   $("pdX").onclick = () => pd.close();
   pd.addEventListener("click", (e) => { if (e.target === pd) pd.close(); });
@@ -168,11 +176,127 @@
   function observe() {
     document.querySelectorAll(".reveal:not(.in)").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.09 + "s"; io.observe(el); });
   }
-  const qImg = document.querySelector(".quote img");
-  if (!reduce) addEventListener("scroll", () => {
-    const r = qImg.parentElement.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) qImg.style.transform = `translateY(${(r.top / innerHeight) * -60}px)`;
-  }, { passive: true });
+  // ---------- hero hotspots: labels come from the live catalog ----------
+  function labelHotspots() {
+    document.querySelectorAll(".hotspot").forEach((h) => {
+      const p = byId(h.dataset.pid);
+      if (p) h.querySelector(".hs-label").innerHTML = `<b>${esc(p.name)}</b><small>${esc(p.metal)} · ${ils(p.price)} · לגלות</small>`;
+    });
+  }
+
+  // ---------- interactive hero: depth on pointer, gold dust that answers touch, jewelry hotspots ----------
+  function HERO_FX() {
+    const hero = $("hero"), stage = $("stage"), cv = $("dust"), ctx = cv.getContext("2d"), glow = $("glow"), copy = document.querySelector(".hero-copy");
+    // where the jewelry sits in the video, [second, x, y] as fractions of the frame
+    const TRACK = {
+      hsEar: [[0,.57,.32],[1,.57,.33],[2,.59,.33],[3,.59,.33],[4,.62,.29],[5,.61,.28],[6,.61,.29],[7,.59,.28],[8,.62,.31],[9,.63,.33],[10,.63,.33]],
+      hsNeck: [[0,.53,.57],[1,.50,.60],[2,.50,.65],[3,.56,.64],[4,.56,.67],[5,.53,.67],[6,.52,.75],[7,.52,.72],[8,.56,.80],[9,.56,.80],[10,.56,.80]],
+    };
+    const spots = Object.keys(TRACK).map((id) => ({ id, el: $(id), x: 0, y: 0 }));
+    const at = (k, t) => {
+      for (let i = 1; i < k.length; i++) if (t <= k[i][0]) {
+        const a = k[i - 1], b = k[i], f = (t - a[0]) / (b[0] - a[0] || 1), e = f * f * (3 - 2 * f);
+        return [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e];
+      }
+      const l = k[k.length - 1]; return [l[1], l[2]];
+    };
+    let W = 0, H = 0, dpr = 1;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+
+    // gold dust
+    const N = innerWidth < 700 ? 55 : 110, dust = [], bursts = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < N; i++) dust.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(.5, 2), vy: rnd(.12, .45), ph: rnd(0, 6.28), sp: rnd(.004, .012), ox: 0, oy: 0, hot: 0 });
+
+    // pointer
+    const P = { x: W / 2, y: H / 2, in: false, tx: 0, ty: 0, cx: 0, cy: 0 };
+    const setP = (cx, cy) => { const r = hero.getBoundingClientRect(); P.x = cx - r.left; P.y = cy - r.top; P.in = P.y >= 0 && P.y <= r.height; };
+    hero.addEventListener("pointermove", (e) => setP(e.clientX, e.clientY));
+    hero.addEventListener("pointerleave", () => { P.in = false; });
+    addEventListener("deviceorientation", (e) => { if (e.gamma == null) return; P.x = W / 2 + Math.max(-1, Math.min(1, e.gamma / 25)) * W / 2; P.y = H / 2 + Math.max(-1, Math.min(1, (e.beta - 45) / 25)) * H / 2; });
+
+    function burst(x, y, n = 26, big = 1) {
+      for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), v = rnd(.8, 4.2) * big; bursts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .6, life: 1, r: rnd(1, 3.2) * big, star: Math.random() < .45 }); }
+      bursts.push({ ring: true, x, y, life: 1, R: 6 });
+    }
+    hero.addEventListener("click", (e) => {
+      if (e.target.closest("a,button")) return;
+      setP(e.clientX, e.clientY); burst(P.x, P.y);
+    });
+    spots.forEach((s) => s.el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      burst(s.x, s.y, 40, 1.3);
+      const p = byId(s.el.dataset.pid);
+      if (p) setTimeout(() => { vid.pause(); openProduct(p); }, 420);
+    }));
+    $("pd").addEventListener("close", () => { if (!$("vctl").classList.contains("paused")) vid.play().catch(() => {}); });
+
+    function star(x, y, r, a) {
+      ctx.globalAlpha = a; ctx.beginPath();
+      ctx.moveTo(x, y - r * 3); ctx.quadraticCurveTo(x, y, x + r * 3, y); ctx.quadraticCurveTo(x, y, x, y + r * 3); ctx.quadraticCurveTo(x, y, x - r * 3, y); ctx.quadraticCurveTo(x, y, x, y - r * 3);
+      ctx.fill();
+    }
+    let visible = true;
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
+
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      // depth: the scene drifts against the pointer, the copy drifts with it
+      const nx = P.x / W - .5, ny = P.y / H - .5;
+      P.tx += (-nx * 34 - P.tx) * .06; P.ty += (-ny * 22 - P.ty) * .06;
+      stage.style.transform = `translate3d(${P.tx}px,${P.ty}px,0)`;
+      copy.style.transform = `translate3d(${-P.tx * .35}px,${-P.ty * .35}px,0)`;
+      glow.style.transform = `translate3d(${P.x}px,${P.y}px,0)`;
+
+      // hotspots follow the jewelry inside the moving, cover-cropped video
+      const vw = vid.videoWidth || 1280, vh = vid.videoHeight || 720, sr = stage.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const sc = Math.max(sr.width / vw, sr.height / vh), rw = vw * sc, rh = vh * sc;
+      const px = parseFloat(getComputedStyle(vid).objectPosition) / 100 || .5;
+      const ox = sr.left - hr.left + (sr.width - rw) * px, oy = sr.top - hr.top + (sr.height - rh) * .5;
+      const t = vid.currentTime || 0, edge = t < .25 || t > (vid.duration || 10) - .3;
+      spots.forEach((s) => {
+        const [fx, fy] = at(TRACK[s.id], t);
+        s.x = ox + fx * rw; s.y = oy + fy * rh;
+        s.el.style.transform = `translate3d(${s.x}px,${s.y}px,0)`;
+        s.el.style.opacity = edge ? 0 : 1;
+        const near = P.in && Math.hypot(P.x - s.x, P.y - s.y) < 90;
+        s.el.classList.toggle("near", near);
+        if (near && Math.random() < .25) bursts.push({ x: s.x + rnd(-14, 14), y: s.y + rnd(-14, 14), vx: rnd(-.6, .6), vy: rnd(-1.2, -.2), life: 1, r: rnd(1, 2.4), star: true });
+      });
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#FFE7B8";
+      for (const d of dust) {
+        d.ph += d.sp; d.y += d.vy; d.x += Math.sin(d.ph) * .25;
+        if (d.y > H + 10) { d.y = -10; d.x = rnd(0, W); }
+        // dust parts around the pointer and lights up
+        const dx = d.x + d.ox - P.x, dy = d.y + d.oy - P.y, dist = Math.hypot(dx, dy);
+        if (P.in && dist < 150) { const f = (150 - dist) / 150; d.ox += dx / (dist || 1) * f * 2.2; d.oy += dy / (dist || 1) * f * 2.2; d.hot = Math.min(1, d.hot + f * .2); }
+        d.ox *= .94; d.oy *= .94; d.hot *= .96;
+        const a = .25 + .35 * (.5 + .5 * Math.sin(d.ph * 3)) + d.hot * .6;
+        if (d.hot > .35) star(d.x + d.ox, d.y + d.oy, d.r * (1 + d.hot), Math.min(1, a));
+        else { ctx.globalAlpha = Math.min(1, a); ctx.beginPath(); ctx.arc(d.x + d.ox, d.y + d.oy, d.r, 0, 6.28); ctx.fill(); }
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        if (b.ring) {
+          b.R += (90 - b.R) * .08; b.life -= .025;
+          ctx.globalAlpha = Math.max(0, b.life) * .7; ctx.strokeStyle = "#FFE7B8"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(b.x, b.y, Math.max(.1, b.R), 0, 6.28); ctx.stroke();
+        } else {
+          b.x += b.vx; b.y += b.vy; b.vx *= .96; b.vy = b.vy * .96 + .03; b.life -= .018;
+          if (b.star) star(b.x, b.y, Math.max(0, b.r * b.life) + .3, Math.max(0, b.life));
+          else { ctx.globalAlpha = Math.max(0, b.life); ctx.beginPath(); ctx.arc(b.x, b.y, Math.max(.1, b.r * b.life), 0, 6.28); ctx.fill(); }
+        }
+        if (b.life <= 0) bursts.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
 
   renderRail(); renderGrid(); load();
+  labelHotspots(); HERO_FX();
 })();
