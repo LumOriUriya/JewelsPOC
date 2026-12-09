@@ -11,6 +11,7 @@
   document.title = `${S.name} · ${S.tagline}`;
   const root = document.documentElement;
   root.dataset.palette = S.palette;
+  if (S.hero.full) $("hero").classList.add("hero-full");
 
   // ---------- light / dark mode ----------
   function applyMode(mode) {
