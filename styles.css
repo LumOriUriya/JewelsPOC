@@ -297,3 +297,22 @@ details p { margin: 0 0 1.6rem; color: var(--muted); max-width: 40em; }
 .acct span:empty { display: none; }
 .acct.on { border-color: var(--gold); padding: 0 .9rem 0 .35rem; font-size: .88rem; }
 .acct.on span { color: var(--gold); }
+
+/* ---------- full-bleed hero background (per shop: hero.full) ---------- */
+.hero-full { align-items: flex-end; padding-bottom: 6rem; }
+.hero-full .hero-media { width: 100%; left: 0; right: 0; }
+.hero-full .hero-media img { object-position: center 30%; animation-duration: 18s; }
+.hero-full .hero-shade { background:
+  radial-gradient(ellipse 55% 60% at 100% 100%, color-mix(in srgb, var(--deep) 88%, transparent), transparent 100%),
+  linear-gradient(to top, color-mix(in srgb, var(--deep) 70%, transparent), transparent 45%),
+  linear-gradient(to bottom, color-mix(in srgb, var(--deep) 55%, transparent), transparent 18%); }
+.hero-full .hero-inner > * { max-width: 520px; }
+.hero-full h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); margin-bottom: 1.1rem; filter: drop-shadow(0 2px 14px rgba(0,0,0,.55)); }
+.hero-full .hero-sub { color: var(--on-deep); text-shadow: 0 1px 10px rgba(0,0,0,.6); margin-bottom: 1.8rem; }
+.hero-full .hero-rating { margin-top: 1.6rem; }
+@media (max-width: 1000px) {
+  .hero-full { padding-bottom: 3.5rem; }
+  .hero-full .hero-media { height: 62%; }
+  .hero-full .hero-media img { object-position: 42% 30%; }
+  .hero-full .hero-shade { background: linear-gradient(to top, var(--deep) 40%, color-mix(in srgb, var(--deep) 0%, transparent) 64%, color-mix(in srgb, var(--deep) 45%, transparent)); }
+}

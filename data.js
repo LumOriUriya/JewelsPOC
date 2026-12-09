@@ -31,8 +31,9 @@ window.SHOPS = {
     palette: "noir", // black + gold
     schema: "hanut_zahav", bucket: "hanut-zahav",
     hero: {
-      dark: { img: "img/dark2.jpg", focus: ".29,.5", mfocus: ".5,.26" },
-      light: { img: "img/neck1.jpg", focus: ".3,.6", mfocus: ".45,.3" },
+      full: true, // the image is the whole hero background
+      dark: { img: "img/zahav-hero.jpg", focus: ".54,.76", mfocus: ".6,.47" },
+      light: { img: "img/zahav-hero.jpg", focus: ".54,.76", mfocus: ".6,.47" },
     },
   },
   smadar: {
