@@ -53,7 +53,7 @@
   const vid = $("heroVideo");
   const mobile = matchMedia("(max-width: 760px)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SRC = "../video/smadar-hero.mp4";
+  const SRC = mobile ? "../video/smadar-hero-mobile.mp4" : "../video/smadar-hero.mp4";
   vid.poster = mobile ? "../video/smadar-hero-poster-mobile.jpg" : "../video/smadar-hero-poster.jpg";
   // some GPUs hit a decode error mid-loop: reload and resume, and after repeated failures rest on the poster
   let fails = 0;
@@ -189,8 +189,9 @@
     const hero = $("hero"), stage = $("stage"), cv = $("dust"), ctx = cv.getContext("2d"), glow = $("glow"), copy = document.querySelector(".hero-copy");
     // where the jewelry sits in the video, [second, x, y] as fractions of the frame
     const TRACK = {
-      hsEar: [[0,.57,.32],[1,.57,.33],[2,.59,.33],[3,.59,.33],[4,.62,.29],[5,.61,.28],[6,.61,.29],[7,.59,.28],[8,.62,.31],[9,.63,.33],[10,.63,.33]],
-      hsNeck: [[0,.53,.57],[1,.50,.60],[2,.50,.65],[3,.56,.64],[4,.56,.67],[5,.53,.67],[6,.52,.75],[7,.52,.72],[8,.56,.80],[9,.56,.80],[10,.56,.80]],
+      hsRing: mobile
+        ? [[0,.5,.449],[1,.492,.448],[2,.487,.448],[3,.486,.449],[4,.491,.451],[5,.5,.453],[6,.509,.454],[7,.514,.454],[8,.513,.453],[9,.508,.451],[10,.5,.449]]
+        : [[0,.643,.534],[1,.639,.533],[2,.638,.535],[3,.64,.539],[4,.645,.545],[5,.651,.549],[6,.655,.551],[7,.656,.548],[8,.653,.543],[9,.648,.538],[10,.643,.534]],
     };
     const spots = Object.keys(TRACK).map((id) => ({ id, el: $(id), x: 0, y: 0 }));
     const at = (k, t) => {
@@ -255,7 +256,7 @@
       const sc = Math.max(sr.width / vw, sr.height / vh), rw = vw * sc, rh = vh * sc;
       const px = parseFloat(getComputedStyle(vid).objectPosition) / 100 || .5;
       const ox = sr.left - hr.left + (sr.width - rw) * px, oy = sr.top - hr.top + (sr.height - rh) * .5;
-      const t = vid.currentTime || 0, edge = t < .25 || t > (vid.duration || 10) - .3;
+      const t = vid.currentTime || 0, edge = false;
       spots.forEach((s) => {
         const [fx, fy] = at(TRACK[s.id], t);
         s.x = ox + fx * rw; s.y = oy + fy * rh;
