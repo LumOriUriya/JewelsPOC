@@ -1,8 +1,8 @@
-# JewelsPOC
+# JewelsPOC (moved)
 
-Demo showcase site for local jewelry shops, by Lumou.
+The jewelry demo sites were split into two repos. This repo only keeps old links working.
 
-- One template, configured per shop in `data.js`. Choose a shop with `?shop=hanut-zahav` or `?shop=smadar`.
-- Light and dark modes (button in the header).
-- Product photos come from [Pexels](https://www.pexels.com) under the Pexels License, as placeholders until each shop supplies its own.
-- Prices, product names and opening hours are demo values.
+- Luxury design: https://lumoriuriya.github.io/JewelsPrestigiousPOC/ (`?shop=smadar` or `?shop=hanut-zahav`)
+- Simple design: https://lumoriuriya.github.io/JewelsSimplePOC/ (`?shop=hanut-zahav` or `?shop=smadar`)
+
+Old `?shop=smadar` links go to the luxury site, and old `?shop=hanut-zahav` links go to the simple one.
