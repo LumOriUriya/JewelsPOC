@@ -29,7 +29,7 @@
     }
     $("loginView").hidden = !!email;
     $("appView").hidden = !email;
-    if (email) { renderTabs(); load(); }
+    if (email) { renderTabs(); load(); syncSettingsBtn(); }
   }
   $("googleBtn").onclick = async () => {
     $("loginMsg").textContent = "";
@@ -52,7 +52,7 @@
     const b = e.target.closest(".shop-tab");
     if (!b) return;
     shopId = b.dataset.id; localStorage.setItem("adminShop", shopId);
-    renderTabs(); load();
+    renderTabs(); load(); syncSettingsBtn();
   };
 
   async function load() {
@@ -137,6 +137,53 @@
     const { error } = await table().delete().eq("id", editing.id);
     if (error) { $("editMsg").textContent = error.message; return; }
     $("editDlg").close(); toast("נמחק"); load();
+  };
+
+  // ---------- site settings: logo, name, contact (shops whose site reads <schema>.settings) ----------
+  const SETTINGS_SHOPS = ["smadar", "hanut-zahav"];
+  const DEFAULT_LOGO = { smadar: "img/logo-smadar.png", "hanut-zahav": "img/logo-hanut-zahav-gold.png" };
+  const SL = ["he", "en", "ru", "ar"];
+  const settingsTable = () => sb.schema(shop().schema).from("settings");
+  let sData = {}, newLogo = null;
+  const syncSettingsBtn = () => ($("settingsBtn").hidden = !SETTINGS_SHOPS.includes(shopId));
+  $("settingsBtn").onclick = async () => {
+    $("setMsg").textContent = "טוען…"; newLogo = null; $("logoFile").value = "";
+    const { data, error } = await settingsTable().select("data").eq("id", 1).maybeSingle();
+    $("setMsg").textContent = error ? "טבלת ההגדרות עוד לא קיימת: צריך להריץ את supabase/settings.sql" : "";
+    sData = data?.data || {};
+    $("s_logo_text").value = sData.logo_text || "";
+    $("s_phone").value = sData.phone || "";
+    $("s_whatsapp").value = sData.whatsapp || "";
+    SL.forEach((l) => ["name", "address"].forEach((k) => ($(`s_${k}_${l}`).value = sData.text?.[l]?.[k] || "")));
+    const lg = sData.logo_img || DEFAULT_LOGO[shopId] || ""; $("logoPreview").src = lg; $("logoPreview").hidden = !lg;
+    $("setTitle").textContent = "הגדרות אתר · " + shop().name;
+    $("setDlg").showModal();
+  };
+  $("logoFile").onchange = (e) => {
+    newLogo = e.target.files[0] || null;
+    if (newLogo) { $("logoPreview").src = URL.createObjectURL(newLogo); $("logoPreview").hidden = false; }
+  };
+  $("logoClear").onclick = () => { newLogo = null; sData.logo_img = ""; $("logoFile").value = ""; const lg = DEFAULT_LOGO[shopId]; $("logoPreview").src = lg || ""; $("logoPreview").hidden = !lg; };
+  $("setCancel").onclick = () => $("setDlg").close();
+  $("setForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = $("setSave"); btn.disabled = true; $("setMsg").textContent = "";
+    try {
+      const d = { ...sData, logo_text: $("s_logo_text").value.trim(), phone: $("s_phone").value.trim(), whatsapp: $("s_whatsapp").value.replace(/\D/g, ""), text: {} };
+      SL.forEach((l) => { d.text[l] = { ...(sData.text?.[l] || {}), name: $(`s_name_${l}`).value.trim(), address: $(`s_address_${l}`).value.trim() }; });
+      if (newLogo) {
+        const ext = (newLogo.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const path = `brand/logo-${Date.now()}.${ext}`;
+        const { error } = await sb.storage.from(shop().bucket).upload(path, newLogo, { contentType: newLogo.type, upsert: false });
+        if (error) throw error;
+        d.logo_img = sb.storage.from(shop().bucket).getPublicUrl(path).data.publicUrl;
+      }
+      const { error } = await settingsTable().upsert({ id: 1, data: d, updated_at: new Date().toISOString() });
+      if (error) throw error;
+      $("setDlg").close(); toast("נשמר — מופיע באתר");
+    } catch (err) {
+      $("setMsg").textContent = err.message || String(err);
+    } finally { btn.disabled = false; }
   };
 
   sb.auth.onAuthStateChange(() => {});
