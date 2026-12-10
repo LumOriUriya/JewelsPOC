@@ -5,14 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>אתרי תכשיטים · Lumou</title>
-  <script>
-    // old links keep working: ?shop=smadar went to the luxury site, ?shop=hanut-zahav to the simple one
-    (function () {
-      var q = new URLSearchParams(location.search), shop = q.get("shop");
-      var to = shop === "smadar" ? "../JewelsPrestigiousPOC/" : shop === "hanut-zahav" ? "../JewelsSimplePOC/" : null;
-      if (to) location.replace(to + location.search + location.hash);
-    })();
-  </script>
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0C0B0A; color: #F4EFE6; font: 400 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
     main { width: min(760px, 90vw); padding: 3rem 0; }
@@ -29,16 +21,10 @@
 <body>
   <main>
     <h1>אתרי התכשיטים עברו לכתובות חדשות</h1>
-    <p>אתרי הדגמה של Lumou. בחרו עיצוב וחנות:</p>
-    <h2>האתר היוקרתי</h2>
+    <p>אתרי הדגמה של Lumou:</p>
     <ul>
-      <li><a href="../JewelsPrestigiousPOC/?shop=smadar">סמדר תכשיטים, רעננה</a></li>
-      <li><a href="../JewelsPrestigiousPOC/?shop=hanut-zahav">חנות זהב, כפר סבא</a></li>
-    </ul>
-    <h2>האתר הפשוט</h2>
-    <ul>
-      <li><a href="../JewelsSimplePOC/?shop=hanut-zahav">חנות זהב, כפר סבא</a></li>
-      <li><a href="../JewelsSimplePOC/?shop=smadar">סמדר תכשיטים, רעננה</a></li>
+      <li><a href="../JewelsPrestigiousPOC/">אתר יוקרתי</a></li>
+      <li><a href="../JewelsSimplePOC/">אתר פשוט</a></li>
     </ul>
   </main>
 </body>
