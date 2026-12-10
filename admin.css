@@ -85,3 +85,9 @@ input[readonly] { opacity: .7; }
 .btn-google { background: #fff; color: #1f1f1f; border-color: #dadce0; padding: .85rem 1.2rem; font-weight: 500; }
 .btn-google:hover { background: #f5f5f5; }
 .login-card .muted { margin: -.4rem 0 .4rem; font-size: .9rem; }
+
+/* site settings */
+.bar-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+.langs { border: 1px solid var(--line, #333); padding: .7rem .9rem .9rem; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .9rem; }
+.langs legend { padding: 0 .4rem; font-size: .85rem; }
+.logo-prev { object-fit: contain !important; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
