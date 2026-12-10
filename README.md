@@ -1,8 +1,3 @@
-# JewelsPOC (moved)
+# JewelsPOC
 
-The jewelry demo sites were split into two repos. This repo only keeps old links working.
-
-- Luxury design: https://lumoriuriya.github.io/JewelsPrestigiousPOC/ (`?shop=smadar` or `?shop=hanut-zahav`)
-- Simple design: https://lumoriuriya.github.io/JewelsSimplePOC/ (`?shop=hanut-zahav` or `?shop=smadar`)
-
-Old `?shop=smadar` links go to the luxury site, and old `?shop=hanut-zahav` links go to the simple one.
+Redirect page. The jewelry demos moved to two sites: [JewelsPrestigiousPOC](https://lumoriuriya.github.io/JewelsPrestigiousPOC/) (luxury) and [JewelsSimplePOC](https://lumoriuriya.github.io/JewelsSimplePOC/) (simple).
