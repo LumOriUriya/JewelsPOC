@@ -1,202 +1,45 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-palette="noir" data-mode="dark">
-<script>(function () { var q = new URLSearchParams(location.search); if (q.get("shop") === "smadar") { q.delete("shop"); var r = q.toString(); location.replace("smadar/" + (r ? "?" + r : "") + location.hash); } })();</script>
-<script>document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";</script>
+<html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>תכשיטים</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>אתרי תכשיטים · Lumou</title>
+  <script>
+    // old links keep working: ?shop=smadar went to the luxury site, ?shop=hanut-zahav to the simple one
+    (function () {
+      var q = new URLSearchParams(location.search), shop = q.get("shop");
+      var to = shop === "smadar" ? "../JewelsPrestigiousPOC/" : shop === "hanut-zahav" ? "../JewelsSimplePOC/" : null;
+      if (to) location.replace(to + location.search + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0C0B0A; color: #F4EFE6; font: 400 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+    main { width: min(760px, 90vw); padding: 3rem 0; }
+    h1 { font-weight: 400; font-size: 2rem; margin: 0 0 .4rem; }
+    p { color: #BDB3A5; margin: 0 0 2rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 .8rem; color: #E9D29B; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    a { display: block; padding: 1rem 1.2rem; border: 1px solid #5A5045; color: inherit; text-decoration: none; }
+    a:hover { border-color: #E9D29B; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    @media (max-width: 560px) { ul { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <header class="header" id="header">
-    <div class="wrap header-row">
-      <a href="#top" class="logo" id="logo"></a>
-      <nav class="nav">
-        <a href="#collection">הקולקציה</a>
-        <a href="#bespoke">עיצוב אישי</a>
-        <a href="#about">אודות</a>
-        <a href="#visit">ביקור בחנות</a>
-      </nav>
-      <div class="header-end">
-        <a class="header-cta" id="headerCta" href="#"></a>
-        <a class="acct" id="acctBtn" href="admin.html" aria-label="כניסת מנהל" title="כניסת מנהל">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
-          <span id="acctLabel"></span>
-        </a>
-        <button class="mode" id="modeBtn" aria-label="מצב בהיר / כהה">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero deep" id="hero" data-sparkle="55">
-      <div class="hero-media"><img id="heroImg" alt="תכשיט יהלומים" fetchpriority="high" /></div>
-      <div class="hero-shade"></div>
-      <div class="wrap hero-inner">
-        <p class="kicker he" id="heroKicker"></p>
-        <h1 class="foil" id="heroTitle"></h1>
-        <p class="hero-sub" id="heroText"></p>
-        <div class="actions">
-          <a class="btn btn-gold" href="#collection">לצפייה בקולקציה</a>
-          <a class="btn btn-line" href="#visit">תיאום פגישה בחנות</a>
-        </div>
-        <div class="hero-rating" id="heroRating"></div>
-      </div>
-      <a class="scroll-cue" href="#values" aria-label="גלילה"><span></span></a>
-    </section>
-
-    <!-- VALUES -->
-    <section class="values deep" id="values">
-      <div class="wrap values-grid">
-        <div><em>01</em><h3>זהב אמיתי בלבד</h3><p>14K, 18K ו-21K עם חותמת. לעולם לא ציפוי.</p></div>
-        <div><em>02</em><h3>תעודה לכל יהלום</h3><p>כל אבן מתועדת — חיתוך, צבע, ניקיון ומשקל.</p></div>
-        <div><em>03</em><h3>עבודת יד במקום</h3><p>תיקונים, הגדלות והתאמות — בסדנה שלנו.</p></div>
-        <div><em>04</em><h3>אחריות לכל החיים</h3><p>ניקוי וליטוש חינם לכל תכשיט שנקנה אצלנו.</p></div>
-      </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="section">
-      <div class="wrap">
-        <div class="head-center">
-          <p class="kicker dark">THE COLLECTIONS</p>
-          <h2 class="title">בחרו את הרגע שלכם</h2>
-        </div>
-        <div class="cats" id="cats"></div>
-      </div>
-    </section>
-
-    <!-- COLLECTION -->
-    <section class="section section-cream" id="collection">
-      <div class="wrap">
-        <div class="head-split">
-          <div>
-            <p class="kicker dark">SELECTED PIECES</p>
-            <h2 class="title">הקולקציה</h2>
-          </div>
-          <div class="tabs" id="tabs"></div>
-        </div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <!-- BESPOKE -->
-    <section class="bespoke deep" id="bespoke">
-      <div class="bespoke-media" data-sparkle="35" data-focus="0.45,0.3"><img src="img/dark4.jpg" alt="טבעת יהלומים בעבודת יד" loading="lazy" /></div>
-      <div class="bespoke-text">
-        <p class="kicker">BESPOKE</p>
-        <h2 class="title foil">תכשיט אחד.<br />בדיוק כמו שדמיינתם.</h2>
-        <p class="lead">טבעת אירוסין, תליון עם משמעות או עיבוד מחדש של תכשיט משפחתי — נלווה אתכם מהרעיון הראשון ועד הרגע שהתכשיט על היד.</p>
-        <ol class="steps">
-          <li><b>פגישת היכרות</b><span>מה אתם אוהבים, מה התקציב, למי זה.</span></li>
-          <li><b>בחירת אבן ושרטוט</b><span>יהלומים עם תעודה, הדמיה לפני ייצור.</span></li>
-          <li><b>ייצור בעבודת יד</b><span>בדרך כלל 3–4 שבועות.</span></li>
-          <li><b>מסירה ואחריות</b><span>עם תעודה, קופסה ושירות לכל החיים.</span></li>
-        </ol>
-        <a class="btn btn-gold" id="bespokeCta"></a>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap about">
-        <div class="about-text">
-          <p class="kicker dark">OUR HOUSE</p>
-          <h2 class="title" id="aboutTitle"></h2>
-          <p class="lead" id="aboutText"></p>
-          <div class="facts">
-            <div><b id="factRating"></b><span>דירוג בגוגל</span></div>
-            <div><b id="factReviews"></b><span>ביקורות</span></div>
-            <div><b>1:1</b><span>ייעוץ אישי</span></div>
-          </div>
-        </div>
-        <div class="about-media"><img src="img/store1.jpg" alt="תצוגת תכשיטי זהב בחנות" loading="lazy" /></div>
-      </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section class="reviews deep" data-sparkle="45">
-      <div class="wrap reviews-inner">
-        <p class="kicker">GOOGLE REVIEWS</p>
-        <div class="score foil" id="score"></div>
-        <div class="score-stars">★★★★★</div>
-        <p class="lead" id="scoreText"></p>
-        <a class="btn btn-line" id="reviewsLink" target="_blank" rel="noopener">קראו את הביקורות בגוגל</a>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="wrap visit">
-        <div>
-          <p class="kicker dark">VISIT US</p>
-          <h2 class="title">בואו למדוד.<br />בלי התחייבות.</h2>
-          <p class="addr" id="visitAddress"></p>
-          <table class="hours" id="hours"></table>
-          <div class="actions">
-            <a class="btn btn-dark" id="visitCall"></a>
-            <a class="btn btn-line" id="visitNav" target="_blank" rel="noopener">ניווט לחנות</a>
-          </div>
-        </div>
-        <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="מפת הגעה"></iframe>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section-cream">
-      <div class="wrap faq">
-        <div>
-          <p class="kicker dark">FAQ</p>
-          <h2 class="title">שאלות נפוצות</h2>
-        </div>
-        <div>
-          <details><summary>איך יודעים מה מידת הטבעת?</summary><p>הכי פשוט — קפצו לחנות ונמדוד תוך דקה. אם זו הפתעה, הביאו טבעת שכבר מתאימה ונמדוד לפיה.</p></details>
-          <details><summary>אפשר להזמין תכשיט בעיצוב אישי?</summary><p>בהחלט. מביאים רעיון, תמונה או סקיצה, ואנחנו מלווים אתכם עד התכשיט המוגמר.</p></details>
-          <details><summary>מה כוללת האחריות?</summary><p>תעודה לכל תכשיט, ניקוי וליטוש חינם לכל החיים, ותיקון פגמי ייצור.</p></details>
-          <details><summary>אתם קונים זהב ישן?</summary><p>כן. שוקלים ומעריכים במקום, ואפשר לקבל זיכוי לרכישה או תשלום.</p></details>
-          <details><summary>אפשר לשמור תכשיט עד שאגיע?</summary><p>כן — שלחו לנו את שם התכשיט ונשמור אותו עבורכם.</p></details>
-        </div>
-      </div>
-    </section>
+  <main>
+    <h1>אתרי התכשיטים עברו לכתובות חדשות</h1>
+    <p>אתרי הדגמה של Lumou. בחרו עיצוב וחנות:</p>
+    <h2>האתר היוקרתי</h2>
+    <ul>
+      <li><a href="../JewelsPrestigiousPOC/?shop=smadar">סמדר תכשיטים, רעננה</a></li>
+      <li><a href="../JewelsPrestigiousPOC/?shop=hanut-zahav">חנות זהב, כפר סבא</a></li>
+    </ul>
+    <h2>האתר הפשוט</h2>
+    <ul>
+      <li><a href="../JewelsSimplePOC/?shop=hanut-zahav">חנות זהב, כפר סבא</a></li>
+      <li><a href="../JewelsSimplePOC/?shop=smadar">סמדר תכשיטים, רעננה</a></li>
+    </ul>
   </main>
-
-  <footer class="footer deep">
-    <div class="wrap footer-grid">
-      <div><div class="logo" id="footLogo"></div><p id="footTag"></p></div>
-      <div><h4>ביקור</h4><p id="footAddr"></p><p id="footHours"></p></div>
-      <div><h4>יצירת קשר</h4><p><a id="footPhone"></a></p></div>
-    </div>
-    <div class="wrap credit">© <span id="year"></span> · אתר הדגמה · עיצוב ופיתוח Lumou · תמונות: Pexels</div>
-  </footer>
-
-  <a class="fab" id="fab" aria-label="יצירת קשר"></a>
-
-  <dialog class="modal" id="modal">
-    <button class="modal-close" id="modalClose" aria-label="סגירה">✕</button>
-    <div class="modal-grid">
-      <div class="modal-media"><img id="modalImg" alt="" /></div>
-      <div class="modal-body">
-        <p class="kicker dark he" id="modalCat"></p>
-        <h3 id="modalName"></h3>
-        <p class="modal-price" id="modalPrice"></p>
-        <ul class="specs" id="modalSpecs"></ul>
-        <a class="btn btn-dark btn-block" id="modalCta"></a>
-        <p class="note">אפשר גם לשמור את התכשיט ולבוא למדוד בחנות.</p>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-  <script src="sparkle.js"></script>
 </body>
 </html>
