@@ -259,7 +259,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
   .ftr-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .hero-video { object-position: 56% center; }
+  .hero-video { object-position: center 30%; }
   .hero-copy { inset-inline: var(--pad); bottom: 6rem; }
   .hero h1 { font-size: 2.3rem; }
   .btns .btn { flex: 1; padding: 0 1rem; }
