@@ -1,31 +1,127 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-motion="on">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>אתרי תכשיטים · Lumou</title>
+  <script>
+    // language: ?lang= → saved choice → browser languages → Hebrew; motion off under prefers-reduced-motion
+    (function () {
+      var ok = ["he", "en", "ru", "ar"], q = new URLSearchParams(location.search).get("lang"), s = null;
+      try { s = localStorage.getItem("jpLang"); } catch (e) {}
+      var b = (navigator.languages || [navigator.language || "he"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); }).filter(function (x) { return ok.indexOf(x) > -1; })[0];
+      var l = ok.indexOf(q) > -1 ? q : ok.indexOf(s) > -1 ? s : b || "he", h = document.documentElement;
+      h.lang = l; h.dir = l === "he" || l === "ar" ? "rtl" : "ltr";
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) h.dataset.motion = "off";
+    })();
+  </script>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0C0B0A; color: #F4EFE6; font: 400 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
-    main { width: min(760px, 90vw); padding: 3rem 0; }
-    h1 { font-weight: 400; font-size: 2rem; margin: 0 0 .4rem; }
-    p { color: #BDB3A5; margin: 0 0 2rem; }
-    h2 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 .8rem; color: #E9D29B; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-    a { display: block; padding: 1rem 1.2rem; border: 1px solid #5A5045; color: inherit; text-decoration: none; }
-    a:hover { border-color: #E9D29B; }
-    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    @media (max-width: 560px) { ul { grid-template-columns: 1fr; } }
+    :root { --cream: #E6DCCD; --ink: #2A211B; --muted: #5B4C40; --gold: #7A5A22; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--cream); color: var(--ink); font: 400 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+    .skip { position: absolute; inset-inline-start: 8px; top: -60px; background: var(--ink); color: var(--cream); padding: 10px 16px; z-index: 9; }
+    .skip:focus { top: 8px; }
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: center; }
+    /* the living loop: a diamond turning in a beam of light; the poster is its first frame and the reduced-motion fallback */
+    .media { position: absolute; inset: 0; }
+    .media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+    .media video { opacity: 0; transition: opacity 1s ease; }
+    .media video.on { opacity: 1; }
+    html[data-motion="off"] .media video { display: none; }
+    /* text side only: a cream wash from the stone's opposite edge (the photo is never dimmed as a whole) */
+    .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(230, 220, 205, .9) 0, rgba(230, 220, 205, .55) 34%, rgba(230, 220, 205, 0) 52%); }
+    main { position: relative; z-index: 1; width: min(1180px, 90vw); margin: 0 auto; }
+    .card { width: min(470px, 40vw); padding: 2rem 0; }
+    html[dir="rtl"] .card { margin-left: 0; margin-right: auto; }
+    .lang { display: flex; gap: 6px; margin: 0 0 2.2rem; padding: 0; list-style: none; }
+    .lang button { font: 500 14px/1 system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: transparent; border: 1px solid rgba(42, 33, 27, .35); padding: 8px 11px; min-height: 36px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    h1 { font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.15; margin: 0 0 .7rem; letter-spacing: -.01em; }
+    p { color: var(--muted); margin: 0 0 2rem; }
+    ul.sites { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+    ul.sites a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid rgba(42, 33, 27, .4); color: inherit; text-decoration: none; background: rgba(240, 233, 223, .6); }
+    ul.sites a::after { content: "←"; color: var(--gold); }
+    html[dir="ltr"] ul.sites a::after { content: "→"; }
+    ul.sites a:hover { border-color: var(--ink); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .motion { margin-top: 1.6rem; font: 400 14px/1 system-ui, "Segoe UI", Arial, sans-serif; color: var(--muted); background: none; border: 0; padding: 10px 0; min-height: 40px; text-decoration: underline; cursor: pointer; }
+    /* the stone sits on the right of the frame, so the copy always sits on the open cream at the left, in both directions */
+    @media (max-aspect-ratio: 1/1) {
+      .hero { display: block; min-height: 0; }
+      .media { position: relative; height: 58vh; height: 58svh; }
+      .media img, .media video { object-position: 50% 50%; }
+      .media::after { background: linear-gradient(to bottom, rgba(230, 220, 205, 0) 70%, var(--cream)); }
+      main { width: auto; padding: 0 22px 40px; }
+      .card, html[dir="rtl"] .card { width: auto; margin: 0; padding: .5rem 0 0; }
+      .lang { margin-bottom: 1.4rem; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>אתרי התכשיטים עברו לכתובות חדשות</h1>
-    <p>אתרי הדגמה של Lumou:</p>
-    <ul>
-      <li><a href="../JewelsPrestigiousPOC/">אתר יוקרתי</a></li>
-      <li><a href="../JewelsSimplePOC/">אתר פשוט</a></li>
-    </ul>
-  </main>
+  <a class="skip" href="#main" data-t="skip">דילוג לתוכן</a>
+  <div class="hero">
+    <div class="media" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="video/hero-poster-m.jpg" />
+        <img src="video/hero-poster.jpg" alt="" width="1600" height="900" />
+      </picture>
+      <video id="heroVid" muted playsinline loop preload="auto" tabindex="-1"></video>
+    </div>
+    <main id="main" tabindex="-1">
+      <div class="card">
+        <ul class="lang" id="lang" aria-label="Language">
+          <li><button type="button" lang="he" data-l="he">עב</button></li>
+          <li><button type="button" lang="en" data-l="en">EN</button></li>
+          <li><button type="button" lang="ru" data-l="ru">RU</button></li>
+          <li><button type="button" lang="ar" data-l="ar">عر</button></li>
+        </ul>
+        <h1 data-t="h1">אתרי התכשיטים עברו לכתובות חדשות</h1>
+        <p data-t="p">אתרי הדגמה של Lumou:</p>
+        <ul class="sites">
+          <li><a href="../JewelsPrestigiousPOC/" data-t="lux">אתר יוקרתי</a></li>
+          <li><a href="../JewelsSimplePOC/" data-t="simple">אתר פשוט</a></li>
+        </ul>
+        <button class="motion" id="motionBtn" type="button"></button>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var T = {
+        he: { title: "אתרי תכשיטים · Lumou", skip: "דילוג לתוכן", h1: "אתרי התכשיטים עברו לכתובות חדשות", p: "אתרי הדגמה של Lumou:", lux: "אתר יוקרתי", simple: "אתר פשוט", lang: "שפה", mOff: "עצירת וידאו", mOn: "הפעלת וידאו" },
+        en: { title: "Jewellery sites · Lumou", skip: "Skip to content", h1: "The jewellery sites have moved to new addresses", p: "Lumou demo sites:", lux: "Luxury site", simple: "Simple site", lang: "Language", mOff: "Pause video", mOn: "Play video" },
+        ru: { title: "Ювелирные сайты · Lumou", skip: "Перейти к содержанию", h1: "Ювелирные сайты переехали на новые адреса", p: "Демо-сайты Lumou:", lux: "Люксовый сайт", simple: "Простой сайт", lang: "Язык", mOff: "Остановить видео", mOn: "Включить видео" },
+        ar: { title: "مواقع المجوهرات · Lumou", skip: "تخطَّ إلى المحتوى", h1: "انتقلت مواقع المجوهرات إلى عناوين جديدة", p: "مواقع Lumou التجريبية:", lux: "موقع فاخر", simple: "موقع بسيط", lang: "اللغة", mOff: "إيقاف الفيديو", mOn: "تشغيل الفيديو" }
+      };
+      var h = document.documentElement, v = document.getElementById("heroVid"), mb = document.getElementById("motionBtn");
+      var portrait = matchMedia("(max-aspect-ratio: 1/1)");
+      function apply(l) {
+        var t = T[l]; h.lang = l; h.dir = l === "he" || l === "ar" ? "rtl" : "ltr"; document.title = t.title;
+        document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+        document.getElementById("lang").setAttribute("aria-label", t.lang);
+        document.querySelectorAll("#lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+        mb.textContent = h.dataset.motion === "off" ? t.mOn : t.mOff;
+      }
+      document.querySelectorAll("#lang button").forEach(function (b) {
+        b.addEventListener("click", function () { try { localStorage.setItem("jpLang", b.dataset.l); } catch (e) {} apply(b.dataset.l); });
+      });
+      // the living loop: muted, inline, looping; shown only once it really plays
+      function sync() {
+        if (h.dataset.motion === "off") { v.pause(); v.classList.remove("on"); return; }
+        var s = "video/hero-" + (portrait.matches ? "m" : "d") + ".mp4?v=1";
+        if (v.dataset.src !== s) { v.dataset.src = s; v.classList.remove("on"); v.src = s; }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      v.muted = true; v.defaultMuted = true;
+      v.addEventListener("playing", function () { if (h.dataset.motion !== "off") v.classList.add("on"); });
+      if (portrait.addEventListener) portrait.addEventListener("change", sync);
+      mb.addEventListener("click", function () { h.dataset.motion = h.dataset.motion === "off" ? "on" : "off"; apply(h.lang); sync(); });
+      setInterval(function () { if (h.dataset.motion !== "off" && v.paused) sync(); }, 900);
+      apply(h.lang); sync();
+      window.JEWELS_LIVE = function () { return { src: v.dataset.src || "", on: v.classList.contains("on"), paused: v.paused, t: +v.currentTime.toFixed(2) }; };
+    })();
+  </script>
 </body>
 </html>
