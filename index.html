@@ -112,7 +112,7 @@
       // the living loop: muted, inline, looping; shown only once it really plays
       function sync() {
         if (h.dataset.motion === "off") { v.pause(); v.classList.remove("on"); return; }
-        var s = "video/hero-" + (portrait.matches ? "m" : "d") + ".mp4?v=2";
+        var s = "video/hero-" + (portrait.matches ? "m" : "d") + ".mp4?v=3";
         if (v.dataset.src !== s) { v.dataset.src = s; v.classList.remove("on"); v.src = s; }
         if (v.readyState < 3) { if (!v.dataset.wait) { v.dataset.wait = 1; v.addEventListener("canplay", function () { delete v.dataset.wait; sync(); }, { once: true }); } return; } // play once it can run: no stall at the start
         var p = v.play(); if (p && p.catch) p.catch(function () {});
